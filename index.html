@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omalorem</title>
+  <meta name="description" content="Omalorem — outil web style Omarchy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-name="Omalorem" data-title="Oma<span class="accent">lorem</span>.">
+  <div class="wallpaper" aria-hidden="true"><img src="assets/bg.webp" alt="" class="wallpaper-img"><div class="wallpaper-overlay"></div></div>
+  <header class="topbar">
+    <div class="topbar-left"><img src="assets/omarchy.png" alt="Omarchy" class="logo-mark"><span class="site-name">omalorem</span></div>
+    <nav class="page-manager" aria-label="Pages">
+      <button class="ws active" data-page="home" data-index="1">1</button>
+      <button class="ws" data-page="desktop" data-index="2">2</button>
+    </nav>
+    <div class="topbar-right"><div class="theme-picker"><label class="theme-picker-label" for="theme-select" data-i18n="theme.label">thème</label><select id="theme-select" class="theme-select"><option value="tokyo-night">tokyo night</option></select></div></div>
+  </header>
+  <main class="desktop">
+    <section class="window" id="window">
+      <div class="window-bar"><div class="window-bar-left"><span class="window-dot"></span><span class="window-title"><span id="window-title-text">Oma<span class="accent">lorem</span>.</span></span></div><div class="window-bar-right"><span class="window-meta" id="window-meta">1 / 2</span></div></div>
+      <div class="window-body"><article class="page active" id="page-home"><div class="link-page">
+        <p class="clock-label" data-i18n="hero.kicker">lorem ipsum · générateur</p>
+        <h1 class="hero-title" data-i18n-html="hero.title">Oma<span class="accent">lorem</span>.</h1>
+        <p class="page-lead hero-lead" data-i18n="hero.lead">Génère du texte de remplissage rapidement.</p>
+        <div class="panel"><div class="field-row"><div class="field"><label for="n">Paragraphes</label><input class="input" id="n" type="number" min="1" max="20" value="3"></div><div class="field"><label>&nbsp;</label><button class="btn-primary" id="gen">Générer</button></div></div></div><div class="panel"><div class="panel-title">Texte</div><textarea class="input" id="out" rows="12" style="min-height:260px"></textarea><div class="btn-row" style="margin-top:10px"><button class="btn-secondary" id="copy">Copier</button></div></div><p class="disclaimer">Omalorem — générateur local.</p>
+      </div></article></div>
+    </section>
+    <section class="overview" id="overview" hidden>
+      <button class="overview-card" data-goto="home"><div class="overview-window"><div class="overview-bar"><span class="overview-dot"></span><span class="overview-title">Oma<span class="accent">lorem</span>.</span></div><div class="overview-body"><p class="overview-heading">Oma<span class="accent">lorem</span>.</p><p class="overview-text">Génère du texte de remplissage rapidement.</p></div></div></button>
+      <div class="sites-dock"><p class="sites-dock-label">sites</p><div class="sites-grid">
+        <a class="site-card current" href="../omalorem/index.html"><div class="site-card-bar"><span class="overview-dot"></span><span class="overview-title">Omalorem</span></div><div class="site-card-body"><p class="site-card-name">Omalorem</p><p class="site-card-desc">Lorem ipsum</p></div></a>
+      </div></div>
+    </section>
+  </main>
+  <script src="assets/themes.js"></script>
+  <script>(() => {
+  const $=id=>document.getElementById(id);
+  const themeSelect=$('theme-select'); const wallpaperImg=document.querySelector('.wallpaper-img');
+  const buttons=Array.from(document.querySelectorAll('.ws[data-page]')); const windowEl=$('window'); const overview=$('overview'); const titleText=$('window-title-text'); const meta=$('window-meta');
+  function detectLang(){const p=Array.isArray(navigator.languages)&&navigator.languages.length?navigator.languages:[navigator.language||'en']; for(const l of p){ if(String(l).toLowerCase().startsWith('fr')) return 'fr'; } return 'en';}
+  window.__lang=detectLang();
+  window.__t=(I18N,k)=> (I18N[window.__lang]&&I18N[window.__lang][k])||I18N.en[k]||k;
+  window.__applyI18n=(I18N)=>{document.documentElement.lang=window.__lang; document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=window.__t(I18N,el.dataset.i18n)); document.querySelectorAll('[data-i18n-html]').forEach(el=>el.innerHTML=window.__t(I18N,el.dataset.i18nHtml));};
+  window.__setActive=(pageId,opts={})=>{const btn=buttons.find(b=>b.dataset.page===pageId); if(!btn) return; const isDesktop=pageId==='desktop'; buttons.forEach(b=>{b.classList.toggle('active',b.dataset.page===pageId);}); if(windowEl) windowEl.classList.toggle('hidden-window',isDesktop); if(overview) overview.hidden=!isDesktop; if(isDesktop){document.title=document.body.dataset.name+' — Sommaire';} else {titleText.textContent=document.body.dataset.title; meta.textContent=`${btn.dataset.index} / ${buttons.length}`; document.title=document.body.dataset.name+' — '+document.body.dataset.title; if(!opts.silent){windowEl.classList.remove('opening'); void windowEl.offsetWidth; windowEl.classList.add('opening');}} history.replaceState(null,'',`#${pageId}`);} ;
+  buttons.forEach(btn=>btn.addEventListener('click',()=>window.__setActive(btn.dataset.page))); document.querySelectorAll('[data-goto]').forEach(btn=>btn.addEventListener('click',()=>window.__setActive(btn.dataset.goto)));
+  const THEME_KEY='omarchy-site-theme';
+  function hexToRgb2(hexv){const m=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hexv||''); if(!m) return null; return {r:parseInt(m[1],16),g:parseInt(m[2],16),b:parseInt(m[3],16)};}
+  function rgba(hexv,a){const c=hexToRgb2(hexv); if(!c) return `rgba(0,0,0,${a})`; return `rgba(${c.r}, ${c.g}, ${c.b}, ${a})`;}
+  function applyTheme(theme){const root=document.documentElement; const isLight=theme.mode==='light'; root.style.setProperty('--bg',theme.bg); root.style.setProperty('--bg-dark',theme.bgDark); root.style.setProperty('--bg-darker',theme.bgDark); root.style.setProperty('--bg-lighter',theme.bgLighter); root.style.setProperty('--bg-selection',theme.selection); root.style.setProperty('--fg',theme.fg); root.style.setProperty('--fg-dark',theme.fgDark); root.style.setProperty('--fg-light',theme.fg); root.style.setProperty('--fg-bright',theme.fgBright); root.style.setProperty('--accent',theme.accent); root.style.setProperty('--accent-soft',rgba(theme.accent,0.14)); root.style.setProperty('--accent-glow',rgba(theme.accent,0.28)); root.style.setProperty('--green',theme.green); root.style.setProperty('--cyan',theme.cyan); root.style.setProperty('--magenta',theme.magenta); root.style.setProperty('--border',theme.border); root.style.setProperty('--border-active',theme.accent); root.style.setProperty('--muted',theme.border); root.style.setProperty('--yellow',theme.yellow||'#e0af68'); root.style.setProperty('--red',theme.red||'#f7768e'); document.body.style.background=theme.bgDark; if(theme.wallpaper&&wallpaperImg){wallpaperImg.src=theme.wallpaper;} const overlay=document.querySelector('.wallpaper-overlay'); if(overlay){overlay.style.background=isLight?`radial-gradient(ellipse 80% 60% at 50% 40%, ${rgba(theme.bg,0.10)}, ${rgba(theme.bgDark,0.35)}), linear-gradient(180deg, ${rgba(theme.bg,0.10)} 0%, ${rgba(theme.bgDark,0.30)} 100%)`:`radial-gradient(ellipse 80% 60% at 50% 40%, ${rgba(theme.bgDark,0.08)}, ${rgba(theme.bgDark,0.35)}), linear-gradient(180deg, ${rgba(theme.bgDark,0.08)} 0%, ${rgba(theme.bgDark,0.28)} 100%)`; if(wallpaperImg) wallpaperImg.style.filter=isLight?'saturate(0.85) brightness(0.95)':'saturate(0.9) brightness(0.88)';} if(themeSelect){themeSelect.style.background=rgba(theme.bgLighter,0.85); themeSelect.style.color=theme.fg; themeSelect.style.borderColor=theme.border;} try{localStorage.setItem(THEME_KEY,theme.id);}catch(_){} }
+  async function initThemes(){ if(!themeSelect) return; let themes=Array.isArray(window.OMARCHY_THEMES)?window.OMARCHY_THEMES:[]; if(!themes.length){ try{ const res=await fetch('assets/themes.json'); themes=await res.json(); }catch(e){ return; } } themeSelect.innerHTML=''; themes.forEach(t=>{ const opt=document.createElement('option'); opt.value=t.id; opt.textContent=t.name; themeSelect.appendChild(opt); }); const params=new URLSearchParams(location.search); const paramTheme=params.get('theme'); const saved=(()=>{try{return localStorage.getItem(THEME_KEY);}catch(_){return null;}})(); const defaultId='tokyo-night'; const initialId=(paramTheme&&themes.find(t=>t.id===paramTheme)?paramTheme:null)||(themes.find(t=>t.id===saved)?saved:defaultId); themeSelect.value=initialId; const initialTheme=themes.find(t=>t.id===initialId)||themes[0]; if(initialTheme) applyTheme(initialTheme); themeSelect.addEventListener('change',()=>{ const t=themes.find(x=>x.id===themeSelect.value); if(t) applyTheme(t); }); }
+  window.__initThemes=initThemes;
+})();
+
+  const I18N={fr:{'theme.label':'thème','hero.kicker':'lorem ipsum · générateur','hero.title':'Oma<span class="accent">lorem</span>.','hero.lead':'Génère du texte de remplissage rapidement.'},en:{'theme.label':'theme','hero.kicker':'lorem ipsum · generator','hero.title':'Oma<span class="accent">lorem</span>.','hero.lead':'Generate placeholder text quickly.'}};
+  window.__applyI18n(I18N); window.__initThemes(); window.__setActive((location.hash||'#home').replace('#','')==='desktop'?'desktop':'home',{silent:true});
+  const out=document.getElementById('out'); const words='lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur'.split(' ');
+function sentence(){ const len=8+Math.floor(Math.random()*10); let s=[]; for(let i=0;i<len;i++) s.push(words[Math.floor(Math.random()*words.length)]); let t=s.join(' '); return t.charAt(0).toUpperCase()+t.slice(1)+'.'; }
+function para(){ const n=3+Math.floor(Math.random()*4); let a=[]; for(let i=0;i<n;i++) a.push(sentence()); return a.join(' '); }
+function gen(){ const n=Math.max(1,Math.min(20,parseInt(document.getElementById('n').value||'3',10))); let p=[]; for(let i=0;i<n;i++) p.push(para()); out.value=p.join('\n\n'); }
+document.getElementById('gen').onclick=gen; document.getElementById('copy').onclick=()=>navigator.clipboard?.writeText(out.value||''); gen();
+  </script>
+</body>
+</html>
